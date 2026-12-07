@@ -1,0 +1,11 @@
+{
+  "updated": "2026-12-07",
+  "note": "Données d'exemple (codes fictifs). Ce fichier sera remplacé automatiquement à l'étape 2.",
+  "codes": [
+    { "merchant": "Exemple Mode", "domain": "exemple-mode.fr", "code": "HIVER15", "discount": "-15 %", "description": "Sur toute la collection hiver", "expires": "2027-01-31", "source": "exemple" },
+    { "merchant": "Exemple Mode", "domain": "exemple-mode.fr", "code": "LIVRAISON", "discount": "Livraison offerte", "description": "Dès 30 € d'achat", "expires": null, "source": "exemple" },
+    { "merchant": "Exemple Tech", "domain": "exemple-tech.com", "code": "TECH10", "discount": "-10 €", "description": "Dès 100 € d'achat", "expires": "2027-03-01", "source": "exemple" },
+    { "merchant": "Exemple Maison", "domain": "exemple-maison.fr", "code": "NOEL20", "discount": "-20 %", "description": "Sur la déco de Noël", "expires": "2026-12-26", "source": "exemple" },
+    { "merchant": "Exemple Maison", "domain": "exemple-maison.fr", "code": "VIEUXCODE", "discount": "-5 %", "description": "Code expiré, ne doit pas s'afficher", "expires": "2026-01-01", "source": "exemple" }
+  ]
+}

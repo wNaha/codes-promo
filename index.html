@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codes promo : trouvez une réduction pour votre site préféré</title>
+  <meta name="description" content="Tapez le nom d'un site marchand et retrouvez instantanément ses codes promo valides.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Codes promo</h1>
+    <p>Tapez le nom d'un site pour voir ses codes de réduction.</p>
+  </header>
+
+  <main>
+    <form id="search-form" role="search" autocomplete="off">
+      <label for="q" class="sr-only">Nom du site</label>
+      <input id="q" name="q" type="search" list="merchants"
+             placeholder="Ex. : Amazon, Zalando, Fnac…" autofocus>
+      <datalist id="merchants"></datalist>
+      <button type="submit">Rechercher</button>
+    </form>
+
+    <p id="status" aria-live="polite"></p>
+    <ul id="results"></ul>
+  </main>
+
+  <footer>
+    <p>Données mises à jour le <span id="updated">–</span>.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

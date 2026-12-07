@@ -1,0 +1,54 @@
+:root {
+  --bg: #f7f7f9; --card: #fff; --text: #1d1d1f; --muted: #6e6e73;
+  --accent: #e4572e; --accent-dark: #c2441f; --border: #e3e3e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111114; --card: #1c1c21; --text: #f2f2f5; --muted: #a1a1aa; --border: #2e2e36; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.5;
+}
+header, main, footer { max-width: 720px; margin: 0 auto; padding: 0 1rem; }
+header { padding-top: 3rem; text-align: center; }
+h1 { margin: 0 0 .25rem; font-size: 2.2rem; color: var(--accent); }
+header p { margin: 0; color: var(--muted); }
+
+#search-form { display: flex; gap: .5rem; margin: 2rem 0 1rem; }
+#q {
+  flex: 1; padding: .85rem 1rem; font-size: 1.05rem;
+  border: 2px solid var(--border); border-radius: 12px;
+  background: var(--card); color: var(--text);
+}
+#q:focus { outline: none; border-color: var(--accent); }
+button {
+  padding: .85rem 1.2rem; font-size: 1rem; font-weight: 600; cursor: pointer;
+  border: none; border-radius: 12px; background: var(--accent); color: #fff;
+}
+button:hover { background: var(--accent-dark); }
+
+#status { color: var(--muted); min-height: 1.5em; }
+#results { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.card {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem 1.2rem; background: var(--card);
+  border: 1px solid var(--border); border-radius: 14px;
+}
+.card h2 { margin: 0; font-size: 1.05rem; }
+.card .meta { margin: .2rem 0 0; font-size: .85rem; color: var(--muted); }
+.code-box { display: flex; align-items: center; gap: .5rem; flex-shrink: 0; }
+.code {
+  font-family: ui-monospace, Menlo, monospace; font-weight: 700; letter-spacing: .05em;
+  padding: .45rem .7rem; border: 2px dashed var(--accent); border-radius: 8px;
+}
+.copy { padding: .5rem .8rem; font-size: .9rem; }
+.copy.done { background: #2e9e5b; }
+
+footer { padding: 3rem 1rem 2rem; text-align: center; font-size: .8rem; color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+@media (max-width: 520px) {
+  #search-form { flex-direction: column; }
+  .card { flex-direction: column; align-items: flex-start; }
+}
