@@ -37,13 +37,18 @@ button:hover { background: var(--accent-dark); }
 }
 .card h2 { margin: 0; font-size: 1.05rem; }
 .card .meta { margin: .2rem 0 0; font-size: .85rem; color: var(--muted); }
-.code-box { display: flex; align-items: center; gap: .5rem; flex-shrink: 0; }
+.code-box { display: flex; align-items: center; gap: .5rem; flex-shrink: 0; flex-wrap: wrap; }
 .code {
   font-family: ui-monospace, Menlo, monospace; font-weight: 700; letter-spacing: .05em;
   padding: .45rem .7rem; border: 2px dashed var(--accent); border-radius: 8px;
 }
 .copy { padding: .5rem .8rem; font-size: .9rem; }
 .copy.done { background: #2e9e5b; }
+.go {
+  padding: .5rem .8rem; font-size: .9rem; font-weight: 600; text-decoration: none;
+  border: 2px solid var(--accent); border-radius: 12px; color: var(--accent);
+}
+.go:hover { background: var(--accent); color: #fff; }
 
 footer { padding: 3rem 1rem 2rem; text-align: center; font-size: .8rem; color: var(--muted); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

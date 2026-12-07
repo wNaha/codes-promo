@@ -27,5 +27,18 @@ python3 -m http.server 8000
 ## Plan
 
 1. Site de base (recherche, copie du code, masquage des expirés) : **fait**
-2. Récupération automatique des codes (GitHub Actions + flux des réseaux d'affiliation)
+2. Récupération automatique des codes (GitHub Actions + API Promotions d'Awin) : **fait**
 3. Fiabilisation (votes, suggestions) et référencement
+
+## Récupération automatique (Awin)
+
+`scripts/fetch_awin.py` interroge l'API Promotions d'Awin et réécrit `data/codes.json`.
+Le robot `.github/workflows/update-codes.yml` le lance chaque jour vers 6 h et
+enregistre les changements. Il a besoin de deux secrets dans
+*Settings > Secrets and variables > Actions* :
+
+- `AWIN_TOKEN` : jeton d'API Awin
+- `AWIN_PUBLISHER_ID` : identifiant éditeur Awin
+
+Seuls les codes des marchands que vous avez rejoints sur Awin apparaissent.
+Le bouton « Voir l'offre » utilise le lien de suivi Awin, qui permet de toucher la commission.

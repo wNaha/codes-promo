@@ -71,6 +71,16 @@ function render(list, query) {
       } catch { btn.textContent = "Sélectionnez le code"; }
     });
     box.append(codeEl, btn);
+    if (c.link && /^https?:\/\//.test(c.link)) {
+      const a = document.createElement("a");
+      a.className = "go";
+      a.href = c.link;
+      a.target = "_blank";
+      a.rel = "sponsored nofollow noopener";
+      a.textContent = "Voir l'offre";
+      box.append(a);
+    }
+    if (c.terms) li.title = c.terms;
 
     li.append(info, box);
     results.append(li);

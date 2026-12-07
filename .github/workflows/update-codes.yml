@@ -1,0 +1,42 @@
+name: Mise à jour des codes promo
+
+on:
+  schedule:
+    - cron: "0 5 * * *"   # chaque jour vers 6 h (heure de Paris en hiver)
+  workflow_dispatch:       # bouton "Run workflow" pour lancer à la main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-codes
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Récupérer les codes depuis Awin
+        env:
+          AWIN_TOKEN: ${{ secrets.AWIN_TOKEN }}
+          AWIN_PUBLISHER_ID: ${{ secrets.AWIN_PUBLISHER_ID }}
+          AWIN_REGIONS: FR
+        run: python scripts/fetch_awin.py
+
+      - name: Enregistrer les changements
+        run: |
+          if git diff --quiet -- data/codes.json; then
+            echo "Aucun changement."
+            exit 0
+          fi
+          git config user.name "robot-codes-promo"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/codes.json
+          git commit -m "Mise à jour automatique des codes promo"
+          git push
